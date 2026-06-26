@@ -1,0 +1,5 @@
+/**:
+  ros__parameters:
+    # Distance from trocar insertion point to tool tip (m).
+    # Adjust this value to match the tool shaft length.
+    tool_length: 0.59

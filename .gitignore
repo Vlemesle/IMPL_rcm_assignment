@@ -1,0 +1,5 @@
+build/
+install/
+log/
+libfranka/
+libfranka_install/

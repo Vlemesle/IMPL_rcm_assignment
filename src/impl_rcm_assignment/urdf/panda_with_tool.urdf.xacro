@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="panda">
+
+  <xacro:arg name="arm_id"              default="panda"/>
+  <xacro:arg name="hand"                default="false"/>
+  <xacro:arg name="robot_ip"            default=""/>
+  <xacro:arg name="use_fake_hardware"   default="false"/>
+  <xacro:arg name="fake_sensor_commands" default="false"/>
+
+  <xacro:include filename="$(find franka_description)/robots/panda_arm.xacro"/>
+  <xacro:panda_arm arm_id="$(arg arm_id)"
+                   connected_to=""
+                   safety_distance="0.03"/>
+
+  <xacro:include filename="$(find franka_description)/robots/panda_arm.ros2_control.xacro"/>
+  <xacro:panda_arm_ros2_control ns="$(arg arm_id)"
+                                robot_ip="$(arg robot_ip)"
+                                use_fake_hardware="$(arg use_fake_hardware)"
+                                fake_sensor_commands="$(arg fake_sensor_commands)"/>
+
+  <!-- Fixed end effector on panda_link8 -->
+  <joint name="panda_fixed_tool_joint" type="fixed">
+    <parent link="panda_link8"/>
+    <child  link="panda_fixed_tool"/>
+    <origin xyz="0 0 0" rpy="0 ${pi/2} 0"/>
+  </joint>
+  <link name="panda_fixed_tool">
+    <visual>
+      <geometry>
+        <mesh filename="package://impl_rcm_assignment/meshes/Flange_RCM.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="Tool/Gray"><color rgba="0.5 0.5 0.5 1.0"/></material>
+    </visual>
+  </link>
+
+</robot>

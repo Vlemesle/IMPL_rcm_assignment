@@ -1,0 +1,8 @@
+build:
+  cmake-args:
+    - -DCMAKE_BUILD_TYPE=Release
+    # Force cmake to use local libfranka 0.19.0 (not ros-humble-libfranka 0.20.4).
+    # Only ros-humble-desktop should be required as a system dependency.
+    - -DFranka_DIR=/home/valentin/IMPL/libfranka_install/lib/cmake/Franka
+    - -DCMAKE_INSTALL_RPATH=$ORIGIN/../../../libfranka_install/lib
+    - -DCMAKE_BUILD_WITH_INSTALL_RPATH=TRUE
